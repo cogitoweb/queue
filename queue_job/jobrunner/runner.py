@@ -244,7 +244,9 @@ def _async_http_get(scheme, host, port, user, password, db_name, job_uuid):
             # we are not interested in the result, so we set a short timeout
             # but not too short so we trap and log hard configuration errors
             # CGT: timeout must be hight enought to wait for server startup
-            response = requests.get(url, timeout=15, auth=auth)
+            # session.get (non requests.get): riusa il cookie della sessione
+            # anonima, altrimenti ogni job crea un file di sessione in Odoo
+            response = session.get(url, timeout=15, auth=auth)
 
             # raise_for_status will result in either nothing, a Client Error
             # for HTTP Response codes between 400 and 500 or a Server Error
